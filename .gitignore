@@ -1,0 +1,21 @@
+# Runtime / state
+.driveware-bucket
+.driveware-network
+logs/
+*.log
+
+# Build outputs
+menubar/build/
+
+# Local-only configs
+stripe.config.json
+dashboard/.pid
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/
+*.swp

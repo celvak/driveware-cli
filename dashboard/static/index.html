@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DriveWare</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◆</span>
+      <span class="brand-name">DriveWare</span>
+      <span class="brand-tag">Workspace cloud, dev-aware.</span>
+    </div>
+    <div class="topbar-meta">
+      <span id="status-pill" class="pill pill-muted">checking…</span>
+      <span id="bucket-line" class="muted">—</span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="overview">Overview</button>
+    <button class="tab" data-tab="storage">Storage</button>
+    <button class="tab" data-tab="network">Network gate</button>
+    <button class="tab" data-tab="audit">Audit log</button>
+    <button class="tab" data-tab="telemetry">Telemetry</button>
+  </nav>
+
+  <main>
+    <!-- ===== Overview ===== -->
+    <section class="panel" id="tab-overview">
+      <div class="grid">
+        <div class="card">
+          <div class="card-label">Mount status</div>
+          <div class="card-value" id="mount-status">—</div>
+          <div class="card-sub" id="mount-point">—</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Cloud storage used</div>
+          <div class="card-value" id="storage-used">—</div>
+          <div class="card-sub" id="storage-objects">—</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Total archives</div>
+          <div class="card-value" id="archive-count">—</div>
+          <div class="card-sub" id="archive-bytes">—</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Network policy</div>
+          <div class="card-value" id="net-policy">—</div>
+          <div class="card-sub" id="net-check">—</div>
+        </div>
+      </div>
+
+      <h2>Recent activity</h2>
+      <div id="recent-activity" class="audit-list compact">loading…</div>
+    </section>
+
+    <!-- ===== Storage ===== -->
+    <section class="panel hidden" id="tab-storage">
+      <div class="row">
+        <div class="card wide">
+          <div class="card-label">Bucket</div>
+          <div class="card-value mono" id="storage-remote">—</div>
+        </div>
+      </div>
+      <h2>Archives</h2>
+      <table class="table" id="archives-table">
+        <thead><tr><th>Name</th></tr></thead>
+        <tbody><tr><td class="muted">loading…</td></tr></tbody>
+      </table>
+    </section>
+
+    <!-- ===== Network gate ===== -->
+    <section class="panel hidden" id="tab-network">
+      <p class="hint">
+        Restrict uploads to specific networks. Useful when company policy requires data only leaves over corporate VPN.
+        Configure via <code>./bin/driveware-network.sh</code>.
+      </p>
+      <div class="card wide">
+        <div class="card-label">Current policy</div>
+        <pre id="net-config" class="code">loading…</pre>
+        <div class="card-label">Live check</div>
+        <div class="card-value" id="net-live">—</div>
+      </div>
+    </section>
+
+    <!-- ===== Audit ===== -->
+    <section class="panel hidden" id="tab-audit">
+      <div class="row toolbar">
+        <button id="verify-btn" class="btn">Verify hash chain</button>
+        <span id="verify-result" class="muted"></span>
+      </div>
+      <div id="audit-full" class="audit-list">loading…</div>
+    </section>
+
+    <!-- ===== Telemetry ===== -->
+    <section class="panel hidden" id="tab-telemetry">
+      <p class="hint">
+        Telemetry is opt-in and anonymous. Toggle via <code>./bin/driveware-telemetry.sh on|off</code>.
+      </p>
+      <div class="card wide">
+        <div class="card-label">Status</div>
+        <div class="card-value" id="tlm-state">—</div>
+        <div class="card-label">Anon ID</div>
+        <div class="card-value mono" id="tlm-id">—</div>
+        <div class="card-label">PostHog key</div>
+        <div class="card-value" id="tlm-posthog">—</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="muted">DriveWare local dashboard · <span id="ts">—</span></span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
