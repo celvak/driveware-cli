@@ -60,11 +60,19 @@ case "$cmd" in
   open)
     open "http://${HOST}:${PORT}/" 2>/dev/null || xdg-open "http://${HOST}:${PORT}/" 2>/dev/null || echo "   open: http://${HOST}:${PORT}/"
     ;;
+  setup|gui)
+    # Ensure server is running, then open the setup wizard page.
+    if ! [[ -f "$PIDFILE" ]] || ! kill -0 "$(cat "$PIDFILE")" 2>/dev/null; then
+      "$0" start
+    fi
+    sleep 0.4
+    open "http://${HOST}:${PORT}/setup" 2>/dev/null || xdg-open "http://${HOST}:${PORT}/setup" 2>/dev/null || echo "   open: http://${HOST}:${PORT}/setup"
+    ;;
   logs)
     [[ -f "$LOGFILE" ]] && tail -f "$LOGFILE" || echo "no log yet"
     ;;
   *)
-    echo "Usage: $0 start|stop|status|open|logs"
+    echo "Usage: $0 start|stop|status|open|setup|gui|logs"
     exit 1
     ;;
 esac

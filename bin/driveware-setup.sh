@@ -41,26 +41,28 @@ if rclone listremotes 2>/dev/null | grep -q "^${REMOTE_NAME}:$"; then
     echo "$BUCKET" > "${REPO_DIR}/.driveware-bucket"
   fi
 else
-  echo "   Pick a cloud backend. Unsure? B2 is the default — fastest signup, 10GB free."
+  echo "   Pick a cloud backend. Unsure? Cloudflare R2 is the default — \$0 egress forever."
   echo ""
-  echo "     1) Backblaze B2      — 10GB free, \$0.006/GB/mo,    \$0.01/GB egress.      (DEFAULT)"
-  echo "     2) Cloudflare R2     — 10GB free, \$0.015/GB/mo,   \$0 egress."
-  echo "     3) Oracle OCI        — 20GB free forever (archive), 10TB/mo free egress.   (needs CC)"
+  echo "     1) Cloudflare R2     — 10GB free, \$0.015/GB/mo,   \$0 egress forever.      (DEFAULT)"
+  echo "     2) Backblaze B2      — 10GB free, \$0.006/GB/mo,    \$0.01/GB egress (3x free)."
+  echo "     3) Oracle OCI        — 20GB free forever (archive), 10TB/mo free egress.    (needs CC+SSN)"
   echo "     4) iDrive E2         — \$0.004/GB/mo,              \$0 egress."
   echo "     5) AWS S3            — \$0.023/GB/mo,              \$0.09/GB egress."
   echo "     6) Wasabi            — \$0.007/GB/mo,              policy egress limits."
+  echo ""
+  echo "   Tip: R2 = zero surprise bills. B2 = cheaper storage + affiliate-friendly."
   echo ""
   read -r -p "   Choice [1-6, default 1]: " CHOICE
   CHOICE="${CHOICE:-1}"
 
   case "$CHOICE" in
-    1) PROVIDER="b2"
+    1) PROVIDER="r2"
+       echo "   Get keys at:  $R2_SIGNUP_URL"
+       echo "   Then: dash.cloudflare.com → R2 → Manage R2 API Tokens → Create Token (Admin Read & Write)"
+       ;;
+    2) PROVIDER="b2"
        echo "   Get keys at:  $B2_SIGNUP_URL"
        echo "   Or directly:  https://secure.backblaze.com/app_keys.htm"
-       ;;
-    2) PROVIDER="r2"
-       echo "   Get keys at:  $R2_SIGNUP_URL"
-       echo "   Then: dash.cloudflare.com → R2 → Manage R2 API Tokens → Create Token"
        ;;
     3) PROVIDER="oci"
        echo "   Get keys at:  $OCI_SIGNUP_URL"
@@ -80,15 +82,6 @@ else
   echo ""
 
   case "$PROVIDER" in
-    b2)
-      read -r -p "   B2 keyID: " B2_KEY_ID
-      read -r -s -p "   B2 applicationKey: " B2_APP_KEY; echo ""
-      read -r -p "   B2 bucket name: " BUCKET
-      rclone config create "$REMOTE_NAME" b2 \
-        account "$B2_KEY_ID" \
-        key "$B2_APP_KEY" \
-        hard_delete true >/dev/null
-      ;;
     r2)
       read -r -p "   R2 Account ID: " R2_ACCT
       read -r -p "   R2 Access Key ID: " R2_KEY_ID
@@ -100,6 +93,15 @@ else
         secret_access_key "$R2_SECRET" \
         endpoint "https://${R2_ACCT}.r2.cloudflarestorage.com" \
         acl private >/dev/null
+      ;;
+    b2)
+      read -r -p "   B2 keyID: " B2_KEY_ID
+      read -r -s -p "   B2 applicationKey: " B2_APP_KEY; echo ""
+      read -r -p "   B2 bucket name: " BUCKET
+      rclone config create "$REMOTE_NAME" b2 \
+        account "$B2_KEY_ID" \
+        key "$B2_APP_KEY" \
+        hard_delete true >/dev/null
       ;;
     oci)
       read -r -p "   OCI Access Key: " OCI_KEY_ID

@@ -29,6 +29,16 @@ DriveWare is what's missing in the middle.
 curl -fsSL https://driveware.dev/install.sh | bash
 ```
 
+Want to try first without signing up for any cloud? After install:
+
+```bash
+driveware try                # 14-day trial, 5 GB, zero signup
+driveware try mount          # ~/driveware-try is now live
+# when you're hooked:
+driveware setup              # bring your own cloud (free forever)
+driveware try upgrade        # or upgrade to a managed tier ($9/mo)
+```
+
 Prefer not to pipe to bash? Clone manually:
 
 ```bash
@@ -218,6 +228,21 @@ No macFUSE (no SIP changes, no reboot on Apple Silicon). No daemon written by us
 
 PRs welcome — especially for `rclone-filter.txt` additions (every language ecosystem has weird cache dirs). Bug reports + feature ideas in GitHub Issues.
 
+## Want more than disk?
+
+This OSS repo is the disk/workspace core. The full **DriveWare** product also expands three other local-dev resources — all configured from one GUI, one command each:
+
+| | OSS (this repo) | DriveWare Cloud (managed) |
+|---|---|---|
+| Infinite disk (`~/driveware`) | ✅ | ✅ |
+| Services on localhost (Postgres, Redis, Mongo…) — `run` | — | ✅ |
+| Build offload (`npm run build`, `cargo build` → cloud) — `build` | — | ✅ |
+| App hibernation to free RAM — `swap` | — | ✅ |
+| One-click cloud host provisioning | — | ✅ |
+| Non-tech browser panel | — | ✅ |
+
+Learn more / try free: <https://driveware.dev>.
+
 ## License
 
-MIT — see [LICENSE](./LICENSE).
+MIT — see [LICENSE](./LICENSE). Applies to this repo only; the managed DriveWare Cloud product is commercial.
